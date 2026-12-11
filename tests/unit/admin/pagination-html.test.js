@@ -35,4 +35,15 @@ describe('paginationHtml', () => {
     });
     expect(html).toContain('hx-get="/admin/posts?page=2&status=PUBLISHED"');
   });
+
+  it('swaps the given target when the container is not named after basePath', () => {
+    const html = paginationHtml({
+      basePath: '/admin/games/word-jumble',
+      page: 1,
+      totalPages: 2,
+      target: '#questions-table-container',
+    });
+    expect(html).toContain('hx-target="#questions-table-container"');
+    expect(html).not.toContain('word-jumble-table-container');
+  });
 });

@@ -193,9 +193,10 @@ export const SUBSCRIBER_STATUS_LABELS = {
  * @param {number} options.totalPages
  * @param {Record<string, string|undefined|null>} [options.filters]
  * @param {Array<string|{ filter: string, param: string }>} [options.filterKeys]
+ * @param {string} [options.target] - selector to swap, when the container isn't named after basePath
  * @returns {string}
  */
-export function paginationHtml({ basePath, page, totalPages, filters = {}, filterKeys = ['search'] }) {
+export function paginationHtml({ basePath, page, totalPages, filters = {}, filterKeys = ['search'], target }) {
   const params = new URLSearchParams();
 
   for (const key of filterKeys) {
@@ -212,8 +213,9 @@ export function paginationHtml({ basePath, page, totalPages, filters = {}, filte
   // Every list page's table container follows basePath's last segment, e.g.
   // /admin/media/albums -> #albums-table-container. Swapping that in place
   // via htmx avoids a full page (and sidebar/header) reload on every click.
-  const targetId = basePath.split('/').filter(Boolean).pop() + '-table-container';
-  const hxAttrs = (url) => `hx-get="${url}" hx-target="#${targetId}" hx-push-url="true"`;
+  // A page whose container is named otherwise passes target.
+  const selector = target || `#${basePath.split('/').filter(Boolean).pop()}-table-container`;
+  const hxAttrs = (url) => `hx-get="${url}" hx-target="${selector}" hx-push-url="true"`;
 
   let links = '';
 
