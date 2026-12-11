@@ -47,9 +47,8 @@ export function formatPostForAPI(post, { likedByViewer = false } = {}) {
       first_name: post.author.firstName,
       last_name: post.author.lastName,
       image: post.author.avatarUrl || null,
-      username: post.author.email?.split('@')[0] || '',
-      email: post.author.email,
-      email_verified_at: null,
+      // Public API: never expose author email (or a username derived from it).
+      username: [post.author.firstName, post.author.lastName].filter(Boolean).join(' ').trim() || 'Author',
       created_at: post.author.createdAt?.toISOString() || null,
       updated_at: post.author.updatedAt?.toISOString() || null,
     } : null,

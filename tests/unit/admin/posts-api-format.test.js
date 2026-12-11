@@ -38,4 +38,27 @@ describe('formatPostForAPI', () => {
 
     expect(formatted.description).toBe(post.excerpt);
   });
+
+  it('omits author email from the public user object', () => {
+    const formatted = formatPostForAPI({
+      id: 1,
+      title: 'Hello',
+      slug: 'hello',
+      content: '<p>Hi</p>',
+      author: {
+        id: 'u1',
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        email: 'ada@example.com',
+        avatarUrl: null,
+        createdAt: null,
+        updatedAt: null,
+      },
+    });
+
+    expect(formatted.user.email).toBeUndefined();
+    expect(formatted.user.email_verified_at).toBeUndefined();
+    expect(formatted.user.username).toBe('Ada Lovelace');
+    expect(JSON.stringify(formatted)).not.toContain('ada@example.com');
+  });
 });

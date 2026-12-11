@@ -36,14 +36,14 @@ class CommentsAPIController {
         });
       }
 
-      // Get all approved comments for this post
+      // Get all approved comments for this post.
+      // authorEmail is intentionally omitted — public JSON must not leak it.
       const allComments = await db
         .select({
           id: comments.id,
           postId: comments.postId,
           parentId: comments.parentId,
           authorName: comments.authorName,
-          authorEmail: comments.authorEmail,
           content: comments.content,
           status: comments.status,
           createdAt: comments.createdAt,

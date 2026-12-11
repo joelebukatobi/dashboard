@@ -9,6 +9,7 @@ function escapeHtml(value = '') {
 
 import { formatSiteDate } from '../../../../lib/site-dates.js';
 import { getRequestSettings } from '../../../../lib/settings-context.js';
+import { sanitizeHtml } from '../../../../utils/validators.js';
 
 function formatDate(isoString) {
   return formatSiteDate(isoString, getRequestSettings());
@@ -54,7 +55,7 @@ export function blogPostContent({ post, comments = [] }) {
       <img class="blog-post-detail__image" src="${escapeHtml(image)}" alt="${escapeHtml(post.title)}" />
       <p class="blog-post-detail__meta">${escapeHtml(formatDate(post.created_at))} · ${escapeHtml(category)} · ${escapeHtml(author)}</p>
       <h1 class="blog-post-detail__title">${escapeHtml(post.title)}</h1>
-      <div class="blog-post-detail__content">${post.post || ''}</div>
+      <div class="blog-post-detail__content">${sanitizeHtml(post.post || '')}</div>
 
       <section class="blog-post-comments">
         <h2 class="blog-post-comments__title">Comments</h2>

@@ -77,21 +77,24 @@ export function validate(schema, data) {
 }
 
 /**
- * Sanitize HTML to prevent XSS
- * Basic sanitization - removes script tags and event handlers
+ * Sanitize HTML to prevent XSS in published content rendered on the public site.
+ * Strips scripts, event handlers, dangerous embeds, and javascript: URLs.
+ * Not a full HTML sanitizer — prefer a library (e.g. sanitize-html) upstream later.
  * @param {string} html - HTML string
  * @returns {string} - Sanitized HTML
  */
 export function sanitizeHtml(html) {
   if (typeof html !== 'string') return '';
-  
+
   return html
-    // Remove script tags and their content
     .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
-    // Remove event handlers
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(/<(iframe|object|embed|link|meta|base)[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(iframe|object|embed|link|meta|base)[^>]*\/?>/gi, '')
     .replace(/\s*on\w+\s*=\s*"[^"]*"/gi, '')
     .replace(/\s*on\w+\s*=\s*'[^']*'/gi, '')
-    .replace(/\s*on\w+\s*=\s*[^\s>]+/gi, '');
+    .replace(/\s*on\w+\s*=\s*[^\s>]+/gi, '')
+    .replace(/(href|src|xlink:href)\s*=\s*("|'|)\s*javascript:[^"'>\s]*/gi, '$1=$2#');
 }
 
 /**

@@ -9,7 +9,18 @@ class SubscribersAPIController {
     const isHtmx = request.headers['hx-request'] === 'true';
 
     try {
-      const { email } = request.body;
+      const { email, website } = request.body ?? {};
+      // Honeypot filled → pretend success, store nothing.
+      if (website) {
+        if (isHtmx) {
+          return reply.html`!${subscribeModal({
+            type: 'success',
+            title: 'Subscribed!',
+            message: 'Thank you for subscribing to our newsletter. Stay tuned for updates!',
+          })}`;
+        }
+        return reply.code(201).send({ message: 'Successfully subscribed!' });
+      }
       const normalizedEmail = email.trim().toLowerCase();
 
       const existingSubscriber = await subscribersService.getSubscriberByEmail(normalizedEmail);

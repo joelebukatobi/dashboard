@@ -13,4 +13,6 @@ export const publicCommentSchema = z.object({
 
 export const subscribeSchema = z.object({
   email: emailSchema,
+  // Honeypot: real browsers leave this empty; bots that fill it are ignored.
+  website: z.string().optional().default(''),
 });

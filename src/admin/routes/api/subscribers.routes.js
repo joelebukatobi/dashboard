@@ -28,6 +28,7 @@ function subscribeValidationFail(request, reply, message) {
 
 export default async function subscribersApiRoutes(fastify, opts) {
   fastify.post('/subscribe', {
+    config: { rateLimit: { max: 5, timeWindow: '10 minutes' } },
     preHandler: validateBody(subscribeSchema, {
       onFail: (request, reply, message) => subscribeValidationFail(request, reply, message),
     }),
