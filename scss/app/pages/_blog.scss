@@ -18,19 +18,19 @@
   }
 
   &__inner {
-    @apply mx-auto flex w-full max-w-6xl items-center justify-between px-[1.6rem] py-[1.4rem];
+    @apply mx-auto flex w-full max-w-6xl items-center justify-between px-[1rem] py-[0.875rem];
   }
 
   &__brand {
-    @apply text-[2rem] font-bold tracking-tight;
+    @apply text-[1.25rem] font-bold tracking-tight;
   }
 
   &__nav {
-    @apply flex items-center gap-[1.2rem];
+    @apply flex items-center gap-[0.75rem];
   }
 
   &__link {
-    @apply text-body-sm text-grey-600 transition-colors hover:text-grey-900;
+    @apply text-[0.75rem] text-grey-600 transition-colors hover:text-grey-900;
 
     .dark & {
       @apply text-grey-300 hover:text-white;
@@ -47,19 +47,19 @@
 }
 
 .blog-main {
-  @apply mx-auto w-full max-w-6xl px-[1.6rem] py-[2.4rem] pt-[9.6rem];
+  @apply mx-auto w-full max-w-6xl px-[1rem] py-[1.5rem] pt-[6rem];
 }
 
 .blog-content {
-  @apply flex flex-col gap-[2rem];
+  @apply flex flex-col gap-[1.25rem];
 
   @media (min-width: 1024px) {
-    max-width: calc(100% - 30.4rem);
+    max-width: calc(100% - 19rem);
   }
 }
 
 .blog-post-card {
-  @apply border-b border-grey-200 pb-[2rem];
+  @apply border-b border-grey-200 pb-[1.25rem];
 
   .dark & {
     @apply border-grey-700;
@@ -70,23 +70,23 @@
   }
 
   &__image {
-    @apply mb-[1rem] aspect-[16/9] w-full rounded-[0.4rem] object-cover;
+    @apply mb-[0.625rem] aspect-[16/9] w-full rounded-[0.25rem] object-cover;
   }
 
   &__content {
-    @apply flex flex-col gap-[0.8rem];
+    @apply flex flex-col gap-[0.5rem];
   }
 
   &__meta {
-    @apply text-body-xs uppercase tracking-wide text-grey-500;
+    @apply text-[0.625rem] uppercase tracking-wide text-grey-500;
   }
 
   &__title {
-    @apply text-[2.6rem] font-bold leading-tight;
+    @apply text-[1.625rem] font-bold leading-tight;
   }
 
   &__excerpt {
-    @apply text-body leading-relaxed text-grey-700;
+    @apply text-[1rem] leading-relaxed text-grey-700;
 
     .dark & {
       @apply text-grey-300;
@@ -94,7 +94,7 @@
   }
 
   &__readmore {
-    @apply inline-flex items-center text-body-sm font-semibold text-grey-900 hover:underline;
+    @apply inline-flex items-center text-[0.75rem] font-semibold text-grey-900 hover:underline;
 
     .dark & {
       @apply text-grey-100;
@@ -103,27 +103,27 @@
 }
 
 .blog-sidebar {
-  @apply flex flex-col gap-[1.2rem];
+  @apply flex flex-col gap-[0.75rem];
 
   @media (min-width: 1024px) {
-    @apply fixed top-[9.6rem] w-[28rem];
-    right: max(1.6rem, calc((100vw - 72rem) / 2 + 1.6rem));
+    @apply fixed top-[6rem] w-[17.5rem];
+    right: max(1rem, calc((100vw - 72rem) / 2 + 1rem));
   }
 }
 
 .blog-widget {
-  @apply rounded-[0.4rem] border border-grey-200 bg-grey-50 p-[1.2rem];
+  @apply rounded-[0.25rem] border border-grey-200 bg-grey-50 p-[0.75rem];
 
   .dark & {
     @apply border-grey-700 bg-grey-800;
   }
 
   &__title {
-    @apply mb-[0.6rem] text-body font-semibold;
+    @apply mb-[0.375rem] text-[1rem] font-semibold;
   }
 
   &__text {
-    @apply text-body-sm text-grey-700;
+    @apply text-[0.75rem] text-grey-700;
 
     .dark & {
       @apply text-grey-300;
@@ -132,18 +132,18 @@
 }
 
 .blog-empty-state {
-  @apply rounded-[0.6rem] border border-dashed border-grey-300 bg-grey-50 p-[2rem] text-center;
+  @apply rounded-[0.375rem] border border-dashed border-grey-300 bg-grey-50 p-[1.25rem] text-center;
 
   .dark & {
     @apply border-grey-700 bg-grey-800;
   }
 
   &__title {
-    @apply text-body-lg font-semibold;
+    @apply text-[1.125rem] font-semibold;
   }
 
   &__text {
-    @apply mt-[0.6rem] text-body-sm text-grey-600;
+    @apply mt-[0.375rem] text-[0.75rem] text-grey-600;
 
     .dark & {
       @apply text-grey-300;
@@ -152,10 +152,10 @@
 }
 
 .blog-pagination {
-  @apply mx-auto mb-[3.2rem] flex w-full max-w-6xl items-center justify-center gap-[1rem] px-[1.6rem];
+  @apply mx-auto mb-[2rem] flex w-full max-w-6xl items-center justify-center gap-[0.625rem] px-[1rem];
 
   &__link {
-    @apply rounded-[0.4rem] border border-grey-300 px-[1rem] py-[0.6rem] text-body-sm hover:bg-grey-100;
+    @apply rounded-[0.25rem] border border-grey-300 px-[0.625rem] py-[0.375rem] text-[0.75rem] hover:bg-grey-100;
 
     .dark & {
       @apply border-grey-700 hover:bg-grey-800;
@@ -167,7 +167,7 @@
   }
 
   &__current {
-    @apply text-body-sm text-grey-600;
+    @apply text-[0.75rem] text-grey-600;
 
     .dark & {
       @apply text-grey-300;
@@ -176,59 +176,59 @@
 }
 
 .blog-post-detail {
-  @apply pb-[3.2rem];
+  @apply pb-[2rem];
 
   @media (min-width: 1024px) {
-    max-width: calc(100% - 30.4rem);
+    max-width: calc(100% - 19rem);
   }
 
   &__image {
-    @apply mb-[1.2rem] aspect-[16/9] w-full rounded-[0.4rem] object-cover;
+    @apply mb-[0.75rem] aspect-[16/9] w-full rounded-[0.25rem] object-cover;
   }
 
   &__meta {
-    @apply text-body-xs uppercase tracking-wide text-grey-500;
+    @apply text-[0.625rem] uppercase tracking-wide text-grey-500;
   }
 
   &__title {
-    @apply mt-[0.8rem] text-[3.2rem] font-bold leading-tight;
+    @apply mt-[0.5rem] text-[2rem] font-bold leading-tight;
   }
 
   &__content {
-    @apply mt-[1.6rem] text-body leading-relaxed text-grey-800;
+    @apply mt-[1rem] text-[1rem] leading-relaxed text-grey-800;
 
     .dark & {
       @apply text-grey-200;
     }
 
     p {
-      @apply mb-[1.2rem];
+      @apply mb-[0.75rem];
     }
 
     img,
     video {
-      @apply my-[1.6rem] h-auto max-w-full rounded-[0.4rem];
+      @apply my-[1rem] h-auto max-w-full rounded-[0.25rem];
     }
   }
 }
 
 .blog-post-comments {
-  @apply mt-[3.2rem] border-t border-grey-200 pt-[2rem];
+  @apply mt-[2rem] border-t border-grey-200 pt-[1.25rem];
 
   .dark & {
     @apply border-grey-700;
   }
 
   &__title {
-    @apply text-[2.2rem] font-semibold;
+    @apply text-[1.375rem] font-semibold;
   }
 
   &__list {
-    @apply mt-[1.2rem] flex flex-col gap-[1rem];
+    @apply mt-[0.75rem] flex flex-col gap-[0.625rem];
   }
 
   &__empty {
-    @apply text-body-sm text-grey-600;
+    @apply text-[0.75rem] text-grey-600;
 
     .dark & {
       @apply text-grey-300;
@@ -236,7 +236,7 @@
   }
 
   &__replies {
-    @apply mt-[0.8rem] border-l-2 border-grey-200 pl-[1rem];
+    @apply mt-[0.5rem] border-l-2 border-grey-200 pl-[0.625rem];
 
     .dark & {
       @apply border-grey-700;
@@ -245,18 +245,18 @@
 }
 
 .blog-comment {
-  @apply rounded-[0.4rem] border border-grey-200 bg-grey-50 p-[1rem];
+  @apply rounded-[0.25rem] border border-grey-200 bg-grey-50 p-[0.625rem];
 
   .dark & {
     @apply border-grey-700 bg-grey-800;
   }
 
   &__meta {
-    @apply text-body-xs text-grey-500;
+    @apply text-[0.625rem] text-grey-500;
   }
 
   &__content {
-    @apply mt-[0.4rem] text-body-sm text-grey-800;
+    @apply mt-[0.25rem] text-[0.75rem] text-grey-800;
 
     .dark & {
       @apply text-grey-200;
