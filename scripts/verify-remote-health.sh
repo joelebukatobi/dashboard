@@ -42,12 +42,29 @@ is_valid_json() {
 # listening — should be treated as a failed attempt and retried.
 fetch_health() {
   local response
-  response=$(curl -sS "$HEALTH_URL") || return 1
+  response=$(curl -sS --max-time 30 "$HEALTH_URL") || return 1
   echo "$response" | is_valid_json || return 1
   echo "$response"
 }
 
+# One line saying what the URL actually returned, so a failed run shows whether
+# it was a timeout, a gateway/Passenger error page or the wrong site entirely.
+describe_response() {
+  local out status body
+  out=$(curl -sS --max-time 30 -w $'\n%{http_code}' "$HEALTH_URL" 2>&1) || {
+    echo "no response (${out//$'\n'/ })"
+    return
+  }
+  status="${out##*$'\n'}"
+  body="${out%$'\n'*}"
+  body=$(printf '%s' "$body" | tr '\n' ' ' \
+    | sed -E -e 's/<(style|script)[^>]*>[^<]*<\/(style|script)>/ /g' -e 's/<[^>]*>/ /g' \
+    | tr -s '[:space:]' ' ' | cut -c1-160)
+  echo "HTTP ${status}: ${body}"
+}
+
 BODY=""
+LAST_RESPONSE=""
 attempt=0
 boot_deadline=$((SECONDS + BOOT_TIMEOUT))
 while :; do
@@ -57,15 +74,16 @@ while :; do
     break
   fi
   BODY=""
+  LAST_RESPONSE=$(describe_response)
   if (( SECONDS + BOOT_RETRY_INTERVAL >= boot_deadline )); then
     break
   fi
-  echo "Health attempt ${attempt} failed (${SECONDS}s elapsed, giving it up to ${BOOT_TIMEOUT}s), retrying in ${BOOT_RETRY_INTERVAL}s..."
+  echo "Health attempt ${attempt} failed (${SECONDS}s elapsed, giving it up to ${BOOT_TIMEOUT}s): ${LAST_RESPONSE}"
   sleep "$BOOT_RETRY_INTERVAL"
 done
 
 if [[ -z "$BODY" ]]; then
-  echo "::error::Health check failed: no valid JSON response from ${HEALTH_URL} after ${SECONDS}s (${attempt} attempts)"
+  echo "::error::Health check failed: no valid JSON response from ${HEALTH_URL} after ${SECONDS}s (${attempt} attempts). Last response: ${LAST_RESPONSE}"
   echo "Check cPanel Node.js stderr logs. Common causes: missing node_modules (run NPM Install), migration failure, app paused, a slow boot exceeding the gateway timeout, or the Node.js app not registered/Application URL not matching this domain in cPanel's Setup Node.js App (requests never reach Passenger at all in that case)."
   exit 1
 fi
