@@ -26,6 +26,7 @@ export {
   SpecialCharacters,
   MediaEmbed,
   Code,
+  CodeBlock,
   Plugin,
   ButtonView,
 } from 'ckeditor5';

@@ -221,7 +221,7 @@ export function postEditContent({ categories, tags, post, user, toast }) {
       const { ClassicEditor, Essentials, Bold, Italic, Underline, Strikethrough, Heading,
               List, Link, SourceEditing, Paragraph, BlockQuote, Image, ImageToolbar,
               ImageCaption, ImageStyle, ImageResize, ImageUpload, SimpleUploadAdapter,
-              Alignment, SpecialCharacters, MediaEmbed, Code, Plugin, ButtonView } = CKEDITOR;
+              Alignment, SpecialCharacters, MediaEmbed, Code, CodeBlock, Plugin, ButtonView } = CKEDITOR;
 
       const PluginBase = Plugin || class {};
       const ButtonViewBase = ButtonView || null;
@@ -273,7 +273,7 @@ export function postEditContent({ categories, tags, post, user, toast }) {
           plugins: [Essentials, Bold, Italic, Underline, Strikethrough, Heading,
                     List, Link, SourceEditing, Paragraph, BlockQuote, Image, ImageToolbar,
                     ImageCaption, ImageStyle, ImageResize, ImageUpload, SimpleUploadAdapter,
-                    Alignment, SpecialCharacters, MediaEmbed, Code,
+                    Alignment, SpecialCharacters, MediaEmbed, Code, CodeBlock,
                     ...(customMediaButtonsEnabled ? [InsertImagePickerPlugin, InsertVideoPickerPlugin] : [])],
           toolbar: {
             items: [
@@ -285,7 +285,7 @@ export function postEditContent({ categories, tags, post, user, toast }) {
               '|',
               'bulletedList', 'numberedList', 'blockQuote',
               '|',
-              'code',
+              'code', 'codeBlock',
               '|',
               'link',
               ...(customMediaButtonsEnabled ? ['insertImagePicker', 'insertVideoPicker'] : ['imageUpload', 'mediaEmbed']),
@@ -294,6 +294,19 @@ export function postEditContent({ categories, tags, post, user, toast }) {
               '|',
               'sourceEditing'
             ]
+          },
+          // A code block is one <pre><code class="language-x"> with real newlines,
+          // so pasted code stays in a single block. The language only labels it.
+          codeBlock: {
+            languages: [
+              { language: 'plaintext', label: 'Plain text' },
+              { language: 'bash', label: 'Bash' },
+              { language: 'javascript', label: 'JavaScript' },
+              { language: 'json', label: 'JSON' },
+              { language: 'yaml', label: 'YAML' },
+              { language: 'html', label: 'HTML' },
+              { language: 'css', label: 'CSS' },
+            ],
           },
           heading: {
             options: [
