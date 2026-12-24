@@ -264,11 +264,11 @@
         @apply flex-1 min-w-0 flex flex-col;
 
         & h6 {
-          @apply text-body-sm lg:text-body m-0 truncate;
+          @apply text-body-sm lg:text-body m-0 [overflow-wrap:anywhere];
         }
 
         & span {
-          @apply text-body-sm truncate m-0;
+          @apply text-body-sm m-0 [overflow-wrap:anywhere];
         }
       }
     }

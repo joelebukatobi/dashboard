@@ -7,13 +7,15 @@ const scss = readFileSync(
   'utf8',
 );
 
-// A long post title must ellipsise inside the Top Posts widget instead of
+// A long post title or slug must wrap inside the Top Posts widget instead of
 // pushing the views and trend columns out of their space.
-describe('top posts widget truncation', () => {
+describe('top posts widget wrapping', () => {
   const block = scss.slice(scss.indexOf('.top-list {'));
 
-  it('truncates the title', () => {
-    expect(block).toMatch(/& h6 \{[^}]*\btruncate\b/);
+  it('wraps the title and the slug instead of overflowing', () => {
+    expect(block).toMatch(/& h6 \{[^}]*overflow-wrap:anywhere/);
+    expect(block).toMatch(/& span \{[^}]*overflow-wrap:anywhere/);
+    expect(block).not.toMatch(/& (h6|span) \{[^}]*\btruncate\b/);
   });
 
   it('lets the title group shrink and keeps the stats group fixed', () => {
