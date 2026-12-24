@@ -247,8 +247,11 @@
     @apply px-[1.6rem] pb-5;
   }
 
+  // Rank | title | stats on the first row; the slug sits under the title and
+  // runs on under the stats to the card's padding, so long slugs need fewer lines.
   &__item {
-    @apply flex flex-col justify-between gap-[1.2rem] rounded-lg px-[1.2rem] py-2 lg:flex-row lg:items-start;
+    @apply grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-[1.2rem] gap-y-[0.4rem] rounded-lg px-[1.2rem] py-2;
+    @apply lg:grid-cols-[auto_minmax(0,1fr)_auto];
     @apply bg-blue-600/5;
 
     .dark & {
@@ -256,39 +259,30 @@
     }
   }
 
-  &__item {
-    & > div:first-child {
-      @apply flex min-w-0 items-start gap-[1.2rem];
+  &__title {
+    @apply col-start-2 row-start-1 m-0 text-body-sm lg:text-body [overflow-wrap:anywhere];
+  }
 
-      & > div {
-        @apply flex-1 min-w-0 flex flex-col;
+  &__slug {
+    @apply col-[2/-1] row-start-2 m-0 text-body-sm [overflow-wrap:anywhere];
+  }
 
-        & h6 {
-          @apply text-body-sm lg:text-body m-0 [overflow-wrap:anywhere];
-        }
+  &__stats {
+    @apply col-start-2 row-start-3 flex items-start gap-[1.2rem];
+    @apply lg:col-start-3 lg:row-start-1 lg:justify-end;
 
-        & span {
-          @apply text-body-sm m-0 [overflow-wrap:anywhere];
-        }
-      }
-    }
+    & > span:first-child {
+      @apply shrink-0 text-body-sm font-semibold tabular-nums lg:text-right;
+      @apply text-grey-900 min-w-[3.5rem];
 
-    & > div:last-child {
-      @apply ml-10 flex shrink-0 items-start lg:ml-auto lg:justify-end lg:gap-[1.2rem];
-
-      & > span:first-child {
-        @apply shrink-0 text-body-sm font-semibold tabular-nums lg:text-right;
-        @apply text-grey-900 min-w-[3.5rem];
-
-        .dark & {
-          @apply text-white;
-        }
+      .dark & {
+        @apply text-white;
       }
     }
   }
 
   &__rank {
-    @apply shrink-0 flex h-[2.8rem] w-[2.8rem] items-center justify-center rounded-full;
+    @apply col-start-1 row-[1/3] shrink-0 flex h-[2.8rem] w-[2.8rem] items-center justify-center rounded-full;
     @apply text-body font-bold;
     @apply bg-blue-600 text-white;
 

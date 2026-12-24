@@ -344,14 +344,10 @@ export function getTopPosts(posts) {
 
   return posts.map((post, index) => `
     <div class="top-list__item">
-      <div>
-         <span class="top-list__rank">${index + 1}</span>
-        <div>
-          <h6>${post.title}</h6>
-          <span>${post.url || '/blog/' + post.slug}</span>
-        </div>
-      </div>
-      <div>
+      <span class="top-list__rank">${index + 1}</span>
+      <h6 class="top-list__title">${post.title}</h6>
+      <span class="top-list__slug">${post.url || '/blog/' + post.slug}</span>
+      <div class="top-list__stats">
         <span>${post.views || 0} Views</span>
         <span class="top-list__change top-list__change--${post.trend === 'up' ? 'up' : 'down'}">
           <i data-lucide="${post.trend === 'up' ? 'trending-up' : 'trending-down'}"></i>
