@@ -258,13 +258,13 @@
 
   &__item {
     & > div:first-child {
-      @apply flex items-start gap-[1.2rem];
+      @apply flex min-w-0 items-start gap-[1.2rem];
 
       & > div {
         @apply flex-1 min-w-0 flex flex-col;
 
         & h6 {
-          @apply text-body-sm lg:text-body m-0;
+          @apply text-body-sm lg:text-body m-0 truncate;
         }
 
         & span {
@@ -274,7 +274,7 @@
     }
 
     & > div:last-child {
-      @apply ml-10 flex items-start lg:ml-auto lg:justify-end lg:gap-[1.2rem];
+      @apply ml-10 flex shrink-0 items-start lg:ml-auto lg:justify-end lg:gap-[1.2rem];
 
       & > span:first-child {
         @apply shrink-0 text-body-sm font-semibold tabular-nums lg:text-right;
